@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Necropolis - Quick Reference</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        grim: {
+                            900: '#111111',
+                            800: '#1a1a1a',
+                            700: '#2d2d2d',
+                            accent: '#8b0000', // Deep blood red
+                            text: '#d1d1d1',
+                            highlight: '#e5e7eb'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+            background-attachment: fixed;
+        }
+        .card {
+            background: linear-gradient(145deg, #1c1c1c, #141414);
+            box-shadow: 5px 5px 15px #050505, -5px -5px 15px #212121;
+        }
+    </style>
+</head>
+<body class="text-grim-text font-sans antialiased min-h-screen pb-12">
+
+    <!-- Header -->
+    <header class="py-12 px-4 text-center border-b border-grim-700 bg-black/40 backdrop-blur-sm mb-8 shadow-lg">
+        <h1 class="font-serif text-4xl md:text-5xl font-bold tracking-widest text-grim-highlight uppercase drop-shadow-[0_0_10px_rgba(139,0,0,0.8)]">
+            Necropolis
+        </h1>
+        <p class="mt-3 text-lg md:text-xl text-gray-400 font-serif italic">Quick Reference Guide</p>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+
+        <!-- Turn Order Card -->
+        <section class="card rounded-xl p-6 border border-grim-700">
+            <h2 class="font-serif text-2xl text-grim-highlight border-b-2 border-grim-accent pb-2 mb-4">Turn Order</h2>
+            <ol class="space-y-4 list-decimal list-inside marker:text-grim-accent marker:font-bold">
+                <li>
+                    <span class="font-semibold text-gray-200">Initiative Step:</span> 
+                    Each player rolls a D10; the highest roll wins the initiative.
+                </li>
+                <li>
+                    <span class="font-semibold text-gray-200">Gathering Step:</span> 
+                    Starting with the initiative winner, players alternate activating a single model until all have activated.
+                </li>
+                <li>
+                    <span class="font-semibold text-gray-200">Others Step:</span> 
+                    Non-player characters (NPCs) activate. Players bid mana dice to control an NPC; highest bid wins. Ties decided by a roll-off. All bid dice are lost.
+                </li>
+                <li>
+                    <span class="font-semibold text-gray-200">Turn Ends:</span> 
+                    A new turn begins.
+                </li>
+            </ol>
+        </section>
+
+        <!-- Attack Sequence Card -->
+        <section class="card rounded-xl p-6 border border-grim-700">
+            <h2 class="font-serif text-2xl text-grim-highlight border-b-2 border-grim-accent pb-2 mb-4">Attack Sequence</h2>
+            <ol class="space-y-3 list-decimal list-inside marker:text-grim-accent marker:font-bold text-sm md:text-base">
+                <li><span class="font-semibold text-gray-200">Target:</span> Choose an enemy in range of your active weapon.</li>
+                <li><span class="font-semibold text-gray-200">Roll:</span> Roll D10s equal to the weapon's <span class="italic text-gray-400">Attacks</span> characteristic.</li>
+                <li><span class="font-semibold text-gray-200">Determine Hits:</span> Use <span class="italic text-gray-400">Violence</span> (melee) or <span class="italic text-gray-400">Ranged</span> (ranged). Die &ge; characteristic = <span class="text-green-500 font-bold">Hit</span>. Die &lt; characteristic = <span class="text-yellow-600 font-bold">Glance</span>.</li>
+                <li><span class="font-semibold text-gray-200">Calculate Damage:</span> Damage is listed as <span class="italic text-gray-400">glance/hit</span>. Total the damage for all hits and glances rolled.</li>
+                <li><span class="font-semibold text-gray-200">Armour:</span> Subtract the target's armour value from the total damage (minimum 1 damage).</li>
+                <li><span class="font-semibold text-gray-200">Apply Damage:</span> Subtract the final total from the target's HP.</li>
+                <li><span class="font-semibold text-gray-200">Push:</span> If you scored <span class="underline">at least one hit</span>, you may push the target 1" in any direction.</li>
+            </ol>
+        </section>
+
+        <!-- Actions Card -->
+        <section class="card rounded-xl p-6 border border-grim-700">
+            <h2 class="font-serif text-2xl text-grim-highlight border-b-2 border-grim-accent pb-2 mb-4">Actions</h2>
+            <ul class="space-y-3">
+                <li class="flex items-start">
+                    <span class="bg-grim-accent text-white text-xs font-bold px-2 py-1 rounded mr-3 mt-0.5 shadow-sm shadow-black shrink-0">1 AP</span>
+                    <div>
+                        <strong class="text-gray-200 block">Move</strong>
+                        <span class="text-sm">Move up to Move characteristic. Can climb/descend if ending on horizontal ground. Jump small gaps if Move allows.</span>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="bg-grim-accent text-white text-xs font-bold px-2 py-1 rounded mr-3 mt-0.5 shadow-sm shadow-black shrink-0">1 AP</span>
+                    <div>
+                        <strong class="text-gray-200 block">Attack</strong>
+                        <span class="text-sm">Attack an enemy within weapon range.</span>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="bg-grim-accent text-white text-xs font-bold px-2 py-1 rounded mr-3 mt-0.5 shadow-sm shadow-black shrink-0">1 AP</span>
+                    <div>
+                        <strong class="text-gray-200 block">Lurk</strong>
+                        <span class="text-sm">End activation immediately. Reactivate later in the round (does not restore AP).</span>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="bg-grim-accent text-white text-xs font-bold px-2 py-1 rounded mr-3 mt-0.5 shadow-sm shadow-black shrink-0">1 AP</span>
+                    <div>
+                        <strong class="text-gray-200 block">Traverse</strong>
+                        <span class="text-sm">Move from one traversal node to a connected node (requires base-to-base contact).</span>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="bg-grim-accent text-white text-xs font-bold px-2 py-1 rounded mr-3 mt-0.5 shadow-sm shadow-black shrink-0">1 AP</span>
+                    <div>
+                        <strong class="text-gray-200 block">Pick up Relic</strong>
+                        <span class="text-sm">Remove a relic in base contact and place it on your sheet.</span>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="bg-grim-accent text-white text-xs font-bold px-2 py-1 rounded mr-3 mt-0.5 shadow-sm shadow-black shrink-0">2 AP</span>
+                    <div>
+                        <strong class="text-gray-200 block">Climb</strong>
+                        <span class="text-sm">Move vertically up or down terrain up to twice the model's movement distance.</span>
+                    </div>
+                </li>
+                <li class="flex items-start">
+                    <span class="bg-grim-700 text-white text-xs font-bold px-2 py-1 rounded border border-gray-600 mr-3 mt-0.5 shadow-sm shrink-0">0 AP</span>
+                    <div>
+                        <strong class="text-gray-200 block">Free Actions</strong>
+                        <span class="text-sm">Use minor treasures or specific items.</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Spellcasting Card -->
+        <section class="card rounded-xl p-6 border border-grim-700">
+            <h2 class="font-serif text-2xl text-grim-highlight border-b-2 border-grim-accent pb-2 mb-4">Spellcasting</h2>
+            <ul class="space-y-3 list-disc list-inside marker:text-gray-500">
+                <li><span class="font-semibold text-gray-200">Cost:</span> Usually costs 1 AP.</li>
+                <li><span class="font-semibold text-gray-200">Casting:</span> Choose 1 or more mana dice matching the spell's lore (Necromancy can use any). Discard dice after rolling.</li>
+                <li><span class="font-semibold text-gray-200">Success:</span> If ANY die &ge; spell's Channel value, use the right side of the <span class="bg-black px-1 rounded text-gray-300">/</span> in the effect. If all fail, use the left side.</li>
+                <li class="bg-red-950/30 p-3 rounded border border-red-900/50 mt-3 relative overflow-hidden">
+                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-grim-accent"></div>
+                    <span class="font-bold text-red-400 block mb-1 uppercase text-sm tracking-wider">Arcane Backlash</span>
+                    <span class="text-sm">If ANY mana die rolls a <strong>1</strong>, the spell completes normally, but the caster rolls a D10 on the Arcane Backlash table and suffers the effect.</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Key Mechanics Card -->
+        <section class="card rounded-xl p-6 border border-grim-700 xl:col-span-2">
+            <h2 class="font-serif text-2xl text-grim-highlight border-b-2 border-grim-accent pb-2 mb-4">Key Mechanics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="font-semibold text-grim-highlight mb-1 flex items-center">
+                        <svg class="w-4 h-4 mr-2 text-grim-accent" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.707 3.293a1 1 1 0 011.414 0l6 6a1 1 1 0 010 1.414l-6 6a1 1 1 0 01-1.414-1.414L13.586 11H3a1 1 1 0 110-2h10.586l-4.879-4.879a1 1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                        Pushing
+                    </h3>
+                    <p class="text-sm text-gray-400 pl-6">Forced horizontal movement. Models stop if they touch terrain or other models. Pushed models can fall or hit dangerous terrain.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-grim-highlight mb-1 flex items-center">
+                        <svg class="w-4 h-4 mr-2 text-grim-accent" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 10.293a1 1 1 0 010 1.414l-6 6a1 1 1 0 01-1.414 0l-6-6a1 1 1 0 111.414-1.414L9 14.586V3a1 1 1 0 012 0v11.586l4.293-4.293a1 1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                        Falling
+                    </h3>
+                    <p class="text-sm text-gray-400 pl-6">If a model cannot rest on a horizontal surface, it falls. The model suffers 1 damage per inch fallen. Any model landed on takes the exact same damage.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-grim-highlight mb-1 flex items-center">
+                        <svg class="w-4 h-4 mr-2 text-grim-accent" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9 2a1 1 1 0 000 2h2a1 1 1 0 100-2H9z" clip-rule="evenodd"></path><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm9.707 5.707a1 1 1 0 00-1.414-1.414L9 12.586l-1.293-1.293a1 1 1 0 00-1.414 1.414l2 2a1 1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        Shattered
+                    </h3>
+                    <p class="text-sm text-gray-400 pl-6">A model reaching 0 HP is removed and replaced with a mana token matching its keyword. If a leader moves across it, your Gathering gains a mana die of that type.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-grim-highlight mb-1 flex items-center">
+                        <svg class="w-4 h-4 mr-2 text-grim-accent" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M13.477 14.89A6 6 0 015.11 6.524l8.367 8.368zm1.414-1.414L6.524 5.11a6 6 0 018.367 8.367zM18 10a8 8 0 11-16 0 8 8 0 0116 0z" clip-rule="evenodd"></path></svg>
+                        Obscured & Terrain
+                    </h3>
+                    <p class="text-sm text-gray-400 pl-6"><strong class="text-gray-300">Obscured:</strong> If attacker's line of sight is partly blocked, they get -1 to Violence or Ranged. <strong class="text-gray-300 mt-1 block">Dangerous Terrain:</strong> Board edges and hazards stop movement and deal 3 damage instantly.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
